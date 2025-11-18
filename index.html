@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" disabled id="result">
+
+    <button onclick="document.getElementById('result').value+=0">0</button>
+    <button onclick="document.getElementById('result').value+=1">1</button>
+    <button onclick="document.getElementById('result').value+=2">2</button>
+    <button onclick="document.getElementById('result').value+=3">3</button>
+    <button onclick="document.getElementById('result').value+=4">4</button>
+    <button onclick="document.getElementById('result').value+=5">5</button>
+    <button onclick="document.getElementById('result').value+=6">6</button>
+    <button onclick="document.getElementById('result').value+=7">7</button>
+    <button onclick="document.getElementById('result').value+=8">8</button>
+    <button onclick="document.getElementById('result').value+=9">9</button>
+    <button onclick="document.getElementById('result').value+='+'">+</button>
+    <button onclick="document.getElementById('result').value+='-'">-</button>
+    <button onclick="document.getElementById('result').value+='*'">*</button>
+    <button onclick="document.getElementById('result').value+='/'">/</button>
+    <button onclick="calc()">=</button>
+    <button onclick="cut()">DEL</button>
+
+    <style>
+        body {
+            --bg1: #fbe8ff;
+            --bg2: #e6f7ff;
+            --bg3: #e8ffe6;
+            min-height: 100vh;
+            margin: 40px auto;
+            max-width: 340px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 28px;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            box-shadow: 0 10px 30px rgba(16,24,40,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        /* colorful soft blobs for depth */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            transform: translateZ(0);
+            z-index: 0;
+            opacity: 0.9;
+        }
+
+        /* warm pink blob (top-left) */
+        body::before {
+            top: -20%;
+            left: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,123,199,0.42), rgba(255,123,199,0.18) 30%, transparent 60%);
+        }
+
+        /* cool blue-green blob (bottom-right) */
+        body::after {
+            bottom: -20%;
+            right: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle at 70% 70%, rgba(66,199,255,0.36), rgba(123,255,199,0.14) 30%, transparent 60%);
+        }
+
+        /* gentle floating animation */
+        @keyframes floatBlob {
+            0%   { transform: translateY(0) scale(1); }
+            50%  { transform: translateY(-10px) scale(1.03); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        body::before { animation: floatBlob 7s ease-in-out infinite; }
+        body::after  { animation: floatBlob 9s ease-in-out infinite reverse; }
+
+        /* make page content sit above decorations */
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+        #result {
+            width: 200px;
+            height: 40px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 10px;
+            padding: 5px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+    <script>
+        function calc() {
+            let answer = eval(result.value)
+            console.log(answer)
+
+            result.value = answer
+            
+        }
+        function cut() {
+            document.getElementById('result').value = "" 
+            
+            
+        }
+
+    </script>
+</body>
+</html>
